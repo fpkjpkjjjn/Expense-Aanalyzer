@@ -200,13 +200,10 @@ def feedback():
     """
     Сохраняет исправление категории от пользователя в corrections.csv.
 
-    ВАЖНО: в отличие от старой встроенной модели, эта модель (обучена твоим
-    train.py) не дообучается мгновенно на лету. Исправление просто копится
-    в файл рядом с этим — периодически добавляй строки из corrections.csv
-    в свою sample_data_sk и переобучай: python train.py sample_data_sk model.joblib
+    Для пакетного переобучения передай снимок журнала в train.py --corrections.
 
     Тело запроса:
-    {"description": "Kaufland Kosice", "category": "Продукты"}
+    {"description": "Kaufland Kosice", "category": "Potraviny"}
     """
     body = request.get_json(silent=True) or {}
     description = body.get("description")
@@ -226,7 +223,10 @@ def feedback():
         traceback.print_exc()
         return jsonify({"error": "Не удалось сохранить исправление."}), 500
 
-    return jsonify({"status": "ok", "note": "Сохранено в corrections.csv. Модель дообучится после следующего запуска train.py."})
+    return jsonify({
+        "status": "ok",
+        "note": "Сохранено в corrections.csv. Передай снимок журнала в train.py через --corrections.",
+    })
 
 
 @app.route("/api/categories", methods=["GET"])

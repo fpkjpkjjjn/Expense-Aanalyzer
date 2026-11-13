@@ -22,12 +22,20 @@ import joblib
 import text_normalize  # noqa: F401 — не используется напрямую, но нужен для
                         # распаковки model.joblib (см. примечание выше)
 
+DEFAULT_CONFIDENCE_THRESHOLD = 0.4
+NOT_SURE_LABEL = "Не уверен / Прочее"
+
 
 class Categorizer:
     def __init__(self, model_path: str):
         self.pipeline = joblib.load(model_path)
+        self.confidence_threshold = getattr(
+            self.pipeline, "confidence_threshold_", DEFAULT_CONFIDENCE_THRESHOLD
+        )
 
-    def predict(self, text: str, confidence_threshold: float = 0.4) -> dict:
+    def predict(self, text: str, confidence_threshold: float | None = None) -> dict:
+        if confidence_threshold is None:
+            confidence_threshold = self.confidence_threshold
         proba = self.pipeline.predict_proba([text])[0]
         classes = self.pipeline.classes_
 
@@ -36,7 +44,7 @@ class Categorizer:
         top_category, top_confidence = ranked[0]
 
         return {
-            "category": top_category if top_confidence >= confidence_threshold else "Не уверен / Прочее",
+            "category": top_category if top_confidence >= confidence_threshold else NOT_SURE_LABEL,
             "confidence": round(float(top_confidence), 3),
             "alternatives": [
                 {"category": c, "confidence": round(float(p), 3)}

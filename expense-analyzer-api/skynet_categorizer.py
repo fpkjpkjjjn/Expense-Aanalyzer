@@ -1,31 +1,12 @@
-"""
-Подключение твоей собственной обученной модели (skynet: train.py + predict.py
-+ model.joblib) к бэкенду вместо встроенной ml_categorizer.py.
-
-Как это работает:
-1. model.joblib должен лежать рядом с этим файлом (в корне бэкенда).
-2. При первом обращении модель загружается один раз (Categorizer из predict.py)
-   и переиспользуется для всех последующих запросов — переоткрывать файл
-   на каждый запрос не нужно.
-3. categorize_smart() — функция с тем же именем и той же сигнатурой, что была
-   в ml_categorizer.py, поэтому analyzer.py и api.py подключаются к ней без
-   переделок остального кода.
-
-Важное отличие от ml_categorizer.py: эта модель не дообучается на лету через
-/api/feedback — она обучена один раз через train.py на твоей базе. Если
-захочешь дообучение на исправлениях — это отдельная задача (дописать
-исправление в CSV и запустить train.py заново), сейчас не реализовано.
-"""
+"""Загружает модель Skynet при первом запросе и использует её до перезапуска."""
 
 import os
 from typing import Tuple
 
-from predict import Categorizer
+from predict import Categorizer, NOT_SURE_LABEL
 
 BASE_DIR = os.path.dirname(__file__)
-MODEL_PATH = os.path.join(BASE_DIR, "model.joblib")
-
-NOT_SURE_LABEL = "Не уверен / Прочее"  # см. predict.py: Categorizer.predict()
+MODEL_PATH = os.environ.get("SKYNET_MODEL_PATH") or os.path.join(BASE_DIR, "model.joblib")
 
 _instance = None
 
@@ -35,8 +16,7 @@ def get_categorizer() -> Categorizer:
     if _instance is None:
         if not os.path.exists(MODEL_PATH):
             raise FileNotFoundError(
-                f"Не найден {MODEL_PATH}. Скопируй сюда свой обученный model.joblib "
-                f"из папки skynet (после того, как отработает train.py)."
+                f"Не найден {MODEL_PATH}. Проверь путь SKYNET_MODEL_PATH или model.joblib рядом с api.py."
             )
         _instance = Categorizer(MODEL_PATH)
     return _instance

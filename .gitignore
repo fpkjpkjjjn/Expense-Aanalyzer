@@ -14,3 +14,4 @@ build/
 .vscode/
 .idea/
 corrections.csv
+/skynet/private/

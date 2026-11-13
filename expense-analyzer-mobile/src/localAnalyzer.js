@@ -50,17 +50,29 @@ const CATEGORY_KEYWORDS = {
     "benzin", "benzín", "nafta", "palivo", "cerpacia stanica",
     "čerpacia stanica",
   ],
-  Subscriptions: [
+  "Online Services": [
     "spotify", "netflix", "subscription", "predplatne", "predplatné",
+    "google one", "icloud", "dropbox", "hosting", "microsoft 365", "canva",
+    "hbo max", "disney+", "prime video", "youtube premium", "apple music",
+  ],
+  Beauty: [
+    "krasa", "krasota", "beauty", "barber", "holicstvo", "kadernictvo",
+    "strizhka", "parikmaherskaya", "manikúra", "маникюр", "manicure", "pedikura", "педикюр",
+    "kozmetika", "kosmetika", "parfumeria", "parfum", "makeup", "notino",
+    "douglas", "marionnaud", "sephora", "yves rocher", "rituals", "spa", "wellness",
+  ],
+  Health: [
+    "pharmacy", "apteka", "lekaren", "lekáreň", "dr.max", "dr max", "benu",
+    "pilulka", "health", "zdravie", "zdorove", "doktor", "medical", "klinika", "nemocnica",
+    "zubár", "stomatolog", "lekar", "fyzioterapia", "analizy",
+  ],
+  Drugstore: [
+    "dm", "dm drogerie markt", "teta", "101 drogerie", "rossmann",
+    "drogeria", "drugstore", "bytovaya himiya",
   ],
   Shopping: [
     "ozon", "wildberries", "purchase", "oblecenie", "oblečenie",
     "clothing", "electronic", "elektronika", "alza", "mall.sk", "mall sk",
-  ],
-  Health: [
-    "pharmacy", "apteka", "lekaren", "lekáreň", "dm", "dm drogerie markt",
-    "teta", "101 drogerie", "dr.max", "dr max", "benu", "health",
-    "gym", "zdravie", "doktor", "medical",
   ],
   Entertainment: [
     "cinema", "tickets", "kino", "vstupenka", "vstupenky", "divadlo",
@@ -79,7 +91,7 @@ const CATEGORY_KEYWORDS = {
     "kurz", "kniha", "books", "student",
   ],
   Sports: [
-    "sport", "fitness", "fitko", "plavaren", "plaváreň", "stadion", "štadión",
+    "sport", "fitness", "fitko", "gym", "plavaren", "plaváreň", "stadion", "štadión",
   ],
   Travel: [
     "hotel", "booking", "airbnb", "flight", "let", "dovolenka", "travel",
@@ -131,11 +143,13 @@ function similarity(a, b) {
 
 export function categorize(description) {
   const text = normalize(description);
+  const tokens = text.split(/[^a-z0-9]+/);
 
   // Сначала точное вхождение: это наиболее предсказуемо для банковских описаний.
   for (const [category, keywords] of Object.entries(NORMALIZED_KEYWORDS)) {
     for (const keyword of keywords) {
-      if (keyword && text.includes(keyword)) {
+      // Короткие названия вроде DM и O2 должны совпадать с целым словом.
+      if (keyword.length <= 3 ? tokens.includes(keyword) : text.includes(keyword)) {
         return category;
       }
     }

@@ -278,18 +278,18 @@ dm drogerie markt,0.0,Drogeria
 dm drogerie markt Slovensko,0.0,Drogeria
 DM SK,0.0,Drogeria
 DM Slovensko,0.0,Drogeria
-Douglas,0.0,Drogeria
-Kozmetika Hebe,0.0,Drogeria
-Marionnaud,0.0,Drogeria
-moja lekaren,0.0,Drogeria
-Notino,0.0,Drogeria
-NOTINO SK,0.0,Drogeria
-Rituals,0.0,Drogeria
-Sephora,0.0,Drogeria
+Douglas,0.0,Krasa
+Kozmetika Hebe,0.0,Krasa
+Marionnaud,0.0,Krasa
+moja lekaren,0.0,Zdravie
+Notino,0.0,Krasa
+NOTINO SK,0.0,Krasa
+Rituals,0.0,Krasa
+Sephora,0.0,Krasa
 TETA,0.0,Drogeria
 Teta drogerie,0.0,Drogeria
-The Body Shop,0.0,Drogeria
-Yves Rocher,0.0,Drogeria
+The Body Shop,0.0,Krasa
+Yves Rocher,0.0,Krasa
 Alza,0.0,Elektronika
 ALZA SK,0.0,Elektronika
 Alza.sk,0.0,Elektronika
@@ -314,20 +314,20 @@ Planeo Elektro,0.0,Elektronika
 Smarty,0.0,Elektronika
 Smarty.sk,0.0,Elektronika
 TPD,0.0,Elektronika
-BENU,0.0,Lekaren
-Benu Lekáreň,0.0,Lekaren
-Dr Max,0.0,Lekaren
-Dr. Max Lekáreň,0.0,Lekaren
-Dr.Max,0.0,Lekaren
-DRMAX SK,0.0,Lekaren
-eTabletka,0.0,Lekaren
-Lekaren,0.0,Lekaren
-Lekáreň,0.0,Lekaren
-Lekáreň Pilulka,0.0,Lekaren
-Lekáreň Tilia,0.0,Lekaren
-Moja Lekáreň,0.0,Lekaren
-Pilulka.sk,0.0,Lekaren
-Všeobecná lekáreň,0.0,Lekaren
+BENU,0.0,Zdravie
+Benu Lekáreň,0.0,Zdravie
+Dr Max,0.0,Zdravie
+Dr. Max Lekáreň,0.0,Zdravie
+Dr.Max,0.0,Zdravie
+DRMAX SK,0.0,Zdravie
+eTabletka,0.0,Zdravie
+Lekaren,0.0,Zdravie
+Lekáreň,0.0,Zdravie
+Lekáreň Pilulka,0.0,Zdravie
+Lekáreň Tilia,0.0,Zdravie
+Moja Lekáreň,0.0,Zdravie
+Pilulka.sk,0.0,Zdravie
+Všeobecná lekáreň,0.0,Zdravie
 ABOUT YOU,0.0,Oblecenie
 AboutYou,0.0,Oblecenie
 ACTION SK,0.0,Oblecenie
@@ -367,7 +367,7 @@ Reserved.com,0.0,Oblecenie
 Sinsay,0.0,Oblecenie
 SINSAY SK,0.0,Oblecenie
 Sizeer,0.0,Oblecenie
-SPORTISIMO SK,0.0,Oblecenie
+SPORTISIMO SK,0.0,Sport
 Stradivarius,0.0,Oblecenie
 Stradyvarius,0.0,Oblecenie
 Takko,0.0,Oblecenie
@@ -686,49 +686,49 @@ Under Armour,0.0,Sport
 Velká športová taška,0.0,Sport
 Šport,0.0,Sport
 Športové potreby,0.0,Sport
-Amazon Prime,0.0,Streaming a online sluzby
-Antik TV,0.0,Streaming a online sluzby
-App Store,0.0,Streaming a online sluzby
-Apple Services,0.0,Streaming a online sluzby
-Apple.com/bill,0.0,Streaming a online sluzby
-Canal+,0.0,Streaming a online sluzby
-Deezer,0.0,Streaming a online sluzby
-DIGI TV,0.0,Streaming a online sluzby
-Disney Plus,0.0,Streaming a online sluzby
-Disney+,0.0,Streaming a online sluzby
-Facebook Ads,0.0,Streaming a online sluzby
-Google Ads,0.0,Streaming a online sluzby
-Google One,0.0,Streaming a online sluzby
-Google Play,0.0,Streaming a online sluzby
-HBO Max,0.0,Streaming a online sluzby
-iTunes.com/bill,0.0,Streaming a online sluzby
-JOJ Play,0.0,Streaming a online sluzby
-JOJPLAY,0.0,Streaming a online sluzby
-Magio GO,0.0,Streaming a online sluzby
-Magio TV,0.0,Streaming a online sluzby
-Max,0.0,Streaming a online sluzby
-Meta Platforms,0.0,Streaming a online sluzby
-Netflix,0.0,Streaming a online sluzby
-NETFLIX SK,0.0,Streaming a online sluzby
-O2 TV,0.0,Streaming a online sluzby
-Orange TV,0.0,Streaming a online sluzby
-Patreon,0.0,Streaming a online sluzby
-predplatne,0.0,Streaming a online sluzby
-predplatné,0.0,Streaming a online sluzby
-Prime Video,0.0,Streaming a online sluzby
-Skylink,0.0,Streaming a online sluzby
-Skylink SK,0.0,Streaming a online sluzby
-SkyShowtime,0.0,Streaming a online sluzby
-SkyShowtime SK,0.0,Streaming a online sluzby
-Spotify,0.0,Streaming a online sluzby
-SPOTIFY SK,0.0,Streaming a online sluzby
-Streamio,0.0,Streaming a online sluzby
-Tidal,0.0,Streaming a online sluzby
-Twitch,0.0,Streaming a online sluzby
-Voyo,0.0,Streaming a online sluzby
-VOYO SK,0.0,Streaming a online sluzby
-YouTube Music,0.0,Streaming a online sluzby
-YouTube Premium,0.0,Streaming a online sluzby
+Amazon Prime,0.0,Online sluzby
+Antik TV,0.0,Online sluzby
+App Store,0.0,Online sluzby
+Apple Services,0.0,Online sluzby
+Apple.com/bill,0.0,Online sluzby
+Canal+,0.0,Online sluzby
+Deezer,0.0,Online sluzby
+DIGI TV,0.0,Online sluzby
+Disney Plus,0.0,Online sluzby
+Disney+,0.0,Online sluzby
+Facebook Ads,0.0,Online sluzby
+Google Ads,0.0,Online sluzby
+Google One,0.0,Online sluzby
+Google Play,0.0,Online sluzby
+HBO Max,0.0,Online sluzby
+iTunes.com/bill,0.0,Online sluzby
+JOJ Play,0.0,Online sluzby
+JOJPLAY,0.0,Online sluzby
+Magio GO,0.0,Online sluzby
+Magio TV,0.0,Online sluzby
+Max,0.0,Online sluzby
+Meta Platforms,0.0,Online sluzby
+Netflix,0.0,Online sluzby
+NETFLIX SK,0.0,Online sluzby
+O2 TV,0.0,Online sluzby
+Orange TV,0.0,Online sluzby
+Patreon,0.0,Online sluzby
+predplatne,0.0,Online sluzby
+predplatné,0.0,Online sluzby
+Prime Video,0.0,Online sluzby
+Skylink,0.0,Online sluzby
+Skylink SK,0.0,Online sluzby
+SkyShowtime,0.0,Online sluzby
+SkyShowtime SK,0.0,Online sluzby
+Spotify,0.0,Online sluzby
+SPOTIFY SK,0.0,Online sluzby
+Streamio,0.0,Online sluzby
+Tidal,0.0,Online sluzby
+Twitch,0.0,Online sluzby
+Voyo,0.0,Online sluzby
+VOYO SK,0.0,Online sluzby
+YouTube Music,0.0,Online sluzby
+YouTube Premium,0.0,Online sluzby
 4ka,0.0,Telefon a internet
 4ka mobil,0.0,Telefon a internet
 Antik,0.0,Telefon a internet
@@ -765,8 +765,8 @@ Advokát,0.0,Uradne a poplatky
 Danovy poradca,0.0,Uradne a poplatky
 Daň z nehnuteľnosti,0.0,Uradne a poplatky
 Daňový poradca,0.0,Uradne a poplatky
-DOVERA,0.0,Uradne a poplatky
-Dôvera,0.0,Uradne a poplatky
+DOVERA,0.0,Poistenie
+Dôvera,0.0,Poistenie
 E-kolok,0.0,Uradne a poplatky
 Elektrárne,0.0,Uradne a poplatky
 Finančný úrad,0.0,Uradne a poplatky
@@ -780,7 +780,7 @@ Obecný úrad,0.0,Uradne a poplatky
 Orange faktúra,0.0,Uradne a poplatky
 Plynárne,0.0,Uradne a poplatky
 Poplatok za psa,0.0,Uradne a poplatky
-Posta,0.0,Uradne a poplatky
+Posta,0.0,Posta a kurierske sluzby
 Sociálna poistovna,0.0,Uradne a poplatky
 Sociálna poisťovňa,0.0,Uradne a poplatky
 SPP faktúra,0.0,Uradne a poplatky
@@ -789,11 +789,11 @@ SSE faktúra,0.0,Uradne a poplatky
 Súdny poplatok,0.0,Uradne a poplatky
 Telekom faktúra,0.0,Uradne a poplatky
 Uctovnictvo,0.0,Uradne a poplatky
-Union zdravotná poisťovňa,0.0,Uradne a poplatky
+Union zdravotná poisťovňa,0.0,Poistenie
 UPC faktúra,0.0,Uradne a poplatky
 VSE faktúra,0.0,Uradne a poplatky
-VSZP,0.0,Uradne a poplatky
-VšZP,0.0,Uradne a poplatky
+VSZP,0.0,Poistenie
+VšZP,0.0,Poistenie
 ZSE faktúra,0.0,Uradne a poplatky
 Účtovníctvo,0.0,Uradne a poplatky
 Albatros Media,0.0,Vzdelanie
@@ -895,29 +895,29 @@ Zdravotnícka pomôcka,0.0,Zdravie
 Zdravotnícke potreby,0.0,Zdravie
 Zubar,0.0,Zdravie
 Zubár,0.0,Zdravie
-Barber,0.0,Zdravie a krasa
-Barbershop,0.0,Zdravie a krasa
-Beauty salon,0.0,Zdravie a krasa
-Biooo,0.0,Zdravie a krasa
-Holičstvo,0.0,Zdravie a krasa
-Kadernictvo,0.0,Zdravie a krasa
-Kaderníctvo,0.0,Zdravie a krasa
-Kozmetické služby,0.0,Zdravie a krasa
-Kozmetika,0.0,Zdravie a krasa
-Makeup,0.0,Zdravie a krasa
-Makeup.sk,0.0,Zdravie a krasa
-Manikúra,0.0,Zdravie a krasa
-Masaz,0.0,Zdravie a krasa
-Masáž,0.0,Zdravie a krasa
-Parfumeria,0.0,Zdravie a krasa
-Parfums,0.0,Zdravie a krasa
-Parfuméria,0.0,Zdravie a krasa
-Pedikúra,0.0,Zdravie a krasa
-Salón krásy,0.0,Zdravie a krasa
-Sauna,0.0,Zdravie a krasa
-Solárium,0.0,Zdravie a krasa
-Spa,0.0,Zdravie a krasa
-Wellness,0.0,Zdravie a krasa
+Barber,0.0,Krasa
+Barbershop,0.0,Krasa
+Beauty salon,0.0,Krasa
+Biooo,0.0,Krasa
+Holičstvo,0.0,Krasa
+Kadernictvo,0.0,Krasa
+Kaderníctvo,0.0,Krasa
+Kozmetické služby,0.0,Krasa
+Kozmetika,0.0,Krasa
+Makeup,0.0,Krasa
+Makeup.sk,0.0,Krasa
+Manikúra,0.0,Krasa
+Masaz,0.0,Krasa
+Masáž,0.0,Krasa
+Parfumeria,0.0,Krasa
+Parfums,0.0,Krasa
+Parfuméria,0.0,Krasa
+Pedikúra,0.0,Krasa
+Salón krásy,0.0,Krasa
+Sauna,0.0,Krasa
+Solárium,0.0,Krasa
+Spa,0.0,Krasa
+Wellness,0.0,Krasa
 Lidl,15.00,Potraviny
 Tesco,22.30,Potraviny
 Kaufland,18.90,Potraviny
@@ -929,11 +929,11 @@ Metro,45.00,Potraviny
 DM,5.50,Drogeria
 Teta drogéria,6.20,Drogeria
 Rossmann,7.10,Drogeria
-Yves Rocher,24.00,Zdravie a krasa
-Kiko Milano,18.50,Zdravie a krasa
-Douglas,32.00,Zdravie a krasa
-Fann parfuméria,14.30,Zdravie a krasa
-Marionnaud,27.00,Zdravie a krasa
+Yves Rocher,24.00,Krasa
+Kiko Milano,18.50,Krasa
+Douglas,32.00,Krasa
+Fann parfuméria,14.30,Krasa
+Marionnaud,27.00,Krasa
 ProCare,45.00,Zdravie
 Svet zdravia,40.00,Zdravie
 Alphamedical,35.00,Zdravie
@@ -962,16 +962,16 @@ O2 Slovakia,15.00,Telefon a internet
 4ka,12.00,Telefon a internet
 UPC,25.00,Telefon a internet
 Antik Telecom,18.00,Telefon a internet
-Netflix,12.99,Streaming a online sluzby
-Spotify,9.99,Streaming a online sluzby
-HBO Max,8.99,Streaming a online sluzby
-Disney+,9.99,Streaming a online sluzby
-Voyo,7.99,Streaming a online sluzby
-YouTube Premium,11.99,Streaming a online sluzby
-Apple Music,10.99,Streaming a online sluzby
-Amazon Prime Video,6.99,Streaming a online sluzby
-PlayStation Plus,13.99,Streaming a online sluzby
-Xbox Game Pass,12.99,Streaming a online sluzby
+Netflix,12.99,Online sluzby
+Spotify,9.99,Online sluzby
+HBO Max,8.99,Online sluzby
+Disney+,9.99,Online sluzby
+Voyo,7.99,Online sluzby
+YouTube Premium,11.99,Online sluzby
+Apple Music,10.99,Online sluzby
+Amazon Prime Video,6.99,Online sluzby
+PlayStation Plus,13.99,Online sluzby
+Xbox Game Pass,12.99,Online sluzby
 Decathlon,35.00,Sport
 Intersport,42.00,Sport
 Sportisimo,30.00,Sport
@@ -1015,7 +1015,7 @@ Adobe Creative Cloud,24.99,Online sluzby
 Mall.sk,55.00,Online nakupovanie
 Amazon,40.00,Online nakupovanie
 AliExpress,18.00,Online nakupovanie
-Notino.sk,22.00,Online nakupovanie
+Notino.sk,22.00,Krasa
 eMimino.sk,30.00,Online nakupovanie
 H&M,25.00,Oblecenie
 Zara,45.00,Oblecenie
@@ -1027,10 +1027,10 @@ CCC,35.00,Oblecenie
 Deichmann,40.00,Oblecenie
 Humanic,50.00,Oblecenie
 Bata,38.00,Oblecenie
-Dr.Max,8.50,Lekaren
-BENU Lekáreň,7.90,Lekaren
-Pilulka.sk,12.00,Lekaren
-Lekáreň Alphega,9.20,Lekaren
+Dr.Max,8.50,Zdravie
+BENU Lekáreň,7.90,Zdravie
+Pilulka.sk,12.00,Zdravie
+Lekáreň Alphega,9.20,Zdravie
 Nay,120.00,Elektronika
 Datart,150.00,Elektronika
 Alza.sk,95.00,Elektronika
@@ -1058,7 +1058,7 @@ Ryanair,80.00,Cestovanie
 Wizz Air,90.00,Cestovanie
 Booking.com,150.00,Cestovanie
 Invia.sk,300.00,Cestovanie
-Slovak Lines,10.00,Cestovanie
+Slovak Lines,10.00,Doprava
 ZSE,65.00,Byvanie a energie
 SPP,55.00,Byvanie a energie
 VSE,60.00,Byvanie a energie
