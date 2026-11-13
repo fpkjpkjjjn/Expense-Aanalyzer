@@ -19,8 +19,7 @@
 import sys
 import joblib
 
-import text_normalize  # noqa: F401 — не используется напрямую, но нужен для
-                        # распаковки model.joblib (см. примечание выше)
+from merchant_prefixes import merchant_key
 
 DEFAULT_CONFIDENCE_THRESHOLD = 0.4
 NOT_SURE_LABEL = "Не уверен / Прочее"
@@ -32,17 +31,23 @@ class Categorizer:
         self.confidence_threshold = getattr(
             self.pipeline, "confidence_threshold_", DEFAULT_CONFIDENCE_THRESHOLD
         )
+        self.merchant_prefixes = getattr(self.pipeline, "merchant_prefixes_", {})
 
     def predict(self, text: str, confidence_threshold: float | None = None) -> dict:
         if confidence_threshold is None:
             confidence_threshold = self.confidence_threshold
+        labels = self.merchant_prefixes.get(merchant_key(text), ())
+        if len(labels) == 1:
+            return {"category": labels[0], "confidence": 1.0, "alternatives": []}
+        if labels:
+            return {"category": NOT_SURE_LABEL, "confidence": 0.0, "alternatives": []}
+
         proba = self.pipeline.predict_proba([text])[0]
         classes = self.pipeline.classes_
 
         # сортируем категории по вероятности
         ranked = sorted(zip(classes, proba), key=lambda x: -x[1])
         top_category, top_confidence = ranked[0]
-
         return {
             "category": top_category if top_confidence >= confidence_threshold else NOT_SURE_LABEL,
             "confidence": round(float(top_confidence), 3),

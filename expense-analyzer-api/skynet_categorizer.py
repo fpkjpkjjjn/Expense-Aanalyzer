@@ -3,6 +3,7 @@
 import os
 from typing import Tuple
 
+from merchant_prefixes import merchant_key
 from predict import Categorizer, NOT_SURE_LABEL
 
 BASE_DIR = os.path.dirname(__file__)
@@ -29,12 +30,16 @@ def categorize_smart(description: str) -> Tuple[str, str, float]:
 
     источник:
     - "ml" — модель уверена (>= порога, заданного в predict.py)
-    - "ml_low_confidence" — уверенности не хватило, категория "Не уверен / Прочее"
+    - "merchant_prefix" — сокращение совпало с одной категорией из списка мерчантов
+    - "ml_low_confidence" — ML или индекс префиксов не смог выбрать категорию
     """
-    result = get_categorizer().predict(description)
+    categorizer = get_categorizer()
+    result = categorizer.predict(description)
     category = result["category"]
     confidence = result["confidence"]
     source = "ml_low_confidence" if category == NOT_SURE_LABEL else "ml"
+    if source == "ml" and merchant_key(description) in categorizer.merchant_prefixes:
+        source = "merchant_prefix"
     return category, source, confidence
 
 

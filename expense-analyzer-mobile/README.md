@@ -15,21 +15,37 @@
 
 Приложение не отправляет введённые траты на Flask API при обычном анализе.
 
-## Сборка Android APK
+## Проверка в браузере на ПК
 
-Открой терминал в папке `expense-analyzer-mobile` и выполни:
+Из корня репозитория в PowerShell:
 
 ```powershell
-npx expo start
+cd .\expense-analyzer-mobile
+npm.cmd ci
+npm.cmd run web
 ```
 
-Для настоящего APK через EAS:
+Открой адрес, который покажет Expo, обычно `http://localhost:8081`. В браузере можно проверить ввод трат, историю, отчёт и локальные категории. Попробуй добавить `Dr.Max`, `Manikúra` и `Netflix`.
+
+Чтобы собрать статическую веб-версию в папку `dist`, выполни `npx.cmd expo export --platform web`.
+
+## Сборка Android APK
+
+Из корня репозитория в PowerShell запусти сборку тестового APK через EAS CLI. Используй аккаунт Expo с доступом к проекту.
 
 ```powershell
+cd .\expense-analyzer-mobile
+npm.cmd ci
+$env:EAS_NO_VCS = "1"
+$env:EAS_PROJECT_ROOT = (Get-Location).Path
 eas.cmd build --platform android --profile preview
 ```
 
+Корень сборки указывается явно, поскольку мобильная часть находится внутри общего репозитория.
+
 После сборки EAS даст ссылку на APK. Установленное приложение работает без запущенного `api.py`.
+
+Для быстрой проверки на ПК Expo может локально подготовить JavaScript для Android. Выполни `npx.cmd expo export --platform android` из папки приложения.
 
 ## Backend
 

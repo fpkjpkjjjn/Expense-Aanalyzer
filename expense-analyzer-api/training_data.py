@@ -107,6 +107,7 @@ def prepare_data(base_path, extra_paths=(), corrections_paths=(), aliases_paths=
         raise ValueError("Manual resolutions contain categories absent from the base CSV")
 
     buckets = defaultdict(list)
+    variant_anchors = {}
     rejected = []
     for source, rows in sources.items():
         for line, row in rows:
@@ -122,8 +123,21 @@ def prepare_data(base_path, extra_paths=(), corrections_paths=(), aliases_paths=
             buckets[key].append({
                 "text": row["text"], "category": category, "source": source, "line": line,
             })
+            anchor = description_key(row.get("variant_of", ""))
+            if anchor and anchor != key:
+                previous = variant_anchors.setdefault(key, anchor)
+                if previous != anchor:
+                    raise ValueError(f"Conflicting variant_of values for {row['text']!r}")
 
     groups = merchant_groups(set(buckets), aliases)
+    # Keep a short form and its full expression on the same side of each split.
+    for key, anchor in variant_anchors.items():
+        if anchor not in groups or anchor in variant_anchors:
+            raise ValueError(f"variant_of for {key!r} must name a full description in the input CSVs")
+        original_group, merchant = groups[key]
+        if merchant and original_group != groups[anchor][0]:
+            raise ValueError(f"variant_of for {key!r} conflicts with a merchant alias")
+        groups[key] = groups[anchor]
     examples = []
     conflicts = []
     duplicate_rows = 0

@@ -23,6 +23,7 @@ from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.svm import LinearSVC
 from threadpoolctl import threadpool_limits
 
+from merchant_prefixes import build_merchant_prefixes
 from predict import DEFAULT_CONFIDENCE_THRESHOLD
 from text_normalize import normalize_text
 from training_data import prepare_data
@@ -287,6 +288,13 @@ def train(examples, audit, seed, refit_all=False):
             candidate = fit_pipeline(config, texts, labels, folds, seed)
         candidate.confidence_threshold_ = threshold
         artifact_rows = len(labels)
+    index_examples = examples if refit_all else [examples[i] for i in development]
+    merchant_prefixes = build_merchant_prefixes(index_examples)
+    candidate.merchant_prefixes_ = merchant_prefixes
+    metadata["merchant_prefixes"] = {
+        "unambiguous": sum(len(labels) == 1 for labels in merchant_prefixes.values()),
+        "ambiguous": sum(len(labels) > 1 for labels in merchant_prefixes.values()),
+    }
     metadata["artifact_training"] = {"refit_all": refit_all, "rows": artifact_rows}
     partitions = dict.fromkeys(test, "test") | dict.fromkeys(development, "development")
     return candidate, metadata, partitions

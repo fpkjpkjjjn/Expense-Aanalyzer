@@ -127,8 +127,32 @@ class ModelApiTest(unittest.TestCase):
             self.assertEqual(response.status_code, 200)
             self.assertEqual({row["description"]: row["category"] for row in response.json["top_transactions"]}, expected)
 
+    def test_active_model_recognizes_merchant_prefixes(self):
+        with patch.object(skynet_categorizer, "MODEL_PATH", API_DIR / "model.joblib"), patch.object(
+            skynet_categorizer, "_instance", None,
+        ), app.test_client() as client:
+            examples = {
+                "Kauf": ("Potraviny", "merchant_prefix"),
+                "кауф": ("Potraviny", "merchant_prefix"),
+                "KAUF.": ("Potraviny", "merchant_prefix"),
+                "Slovn": ("Benzin", "merchant_prefix"),
+                "AlzaB": ("Posta a kurierske sluzby", "merchant_prefix"),
+                "Amaz": (NOT_SURE_LABEL, "ml_low_confidence"),
+                "Tesc": (NOT_SURE_LABEL, "ml_low_confidence"),
+                "Tesco": ("Potraviny", "ml"),
+                "маник": (NOT_SURE_LABEL, "ml_low_confidence"),
+                "коф": (NOT_SURE_LABEL, "ml_low_confidence"),
+                "апт": (NOT_SURE_LABEL, "ml_low_confidence"),
+            }
+            for description, (expected, source) in examples.items():
+                with self.subTest(description=description):
+                    response = client.post("/api/parse-expense", json={"text": f"{description} 12€"})
+                    self.assertEqual(response.status_code, 200)
+                    self.assertEqual(response.json["category"], expected)
+                    self.assertEqual(response.json["category_source"], source)
+
     def test_candidate_in_default_run_directory(self):
-        folder = PRIVATE_DIR / "taxonomy-24"
+        folder = PRIVATE_DIR / "merchant-prefixes"
         model = folder / "model.joblib"
         if not model.is_file():
             self.skipTest("Run train.py to create the local candidate")
@@ -144,3 +168,4 @@ class ModelApiTest(unittest.TestCase):
         holdout = {row["group"] for row in rows if row["partition"] == "test"}
         self.assertTrue(development.isdisjoint(holdout))
         self.assertEqual(len(holdout), report["test_groups"])
+        self.assertTrue({"апт.", "маник", "коф"}.isdisjoint(row["text"] for row in rows))
