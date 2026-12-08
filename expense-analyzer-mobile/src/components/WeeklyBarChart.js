@@ -5,7 +5,6 @@ import { colors, radius } from "../theme";
 
 const screenWidth = Dimensions.get("window").width;
 
-// react-native-chart-kit принимает цвета через rgba-функцию с параметром opacity
 function hexToRgba(hex, opacity) {
   const parsed = hex.replace("#", "");
   const r = parseInt(parsed.substring(0, 2), 16);
@@ -19,7 +18,7 @@ function hexToRgba(hex, opacity) {
  */
 export default function WeeklyBarChart({ byWeek }) {
   const chartData = {
-    labels: byWeek.map((item) => `Нед. ${item.week}`),
+    labels: byWeek.map(({ year, week }) => `W${week} '${String(year).slice(-2)}`),
     datasets: [{ data: byWeek.map((item) => item.amount) }],
   };
 

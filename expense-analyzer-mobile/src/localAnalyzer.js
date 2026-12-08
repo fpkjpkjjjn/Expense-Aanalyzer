@@ -1,11 +1,4 @@
-// Полностью локальный анализатор расходов.
-// Никакого Flask, Axios, IP-адреса или интернета для анализа не требуется.
-
-// Фонетическая транслитерация кириллицы в латиницу: "Лидл" -> "Lidl".
-// Зеркало таблицы из expense-analyzer-api/text_normalize.py — нужно держать
-// оба файла в синхронизации, если меняется схема транслитерации.
-// Без этого шага все ключевые слова ниже (латиницей) никогда не совпадут
-// с кириллическим вводом пользователя — весь текст падал бы в "Other".
+// Keep Cyrillic transliteration in sync with the API's text_normalize.py.
 const CYRILLIC_TO_LATIN = {
   а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e",
   ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m",
@@ -145,17 +138,17 @@ export function categorize(description) {
   const text = normalize(description);
   const tokens = text.split(/[^a-z0-9]+/);
 
-  // Сначала точное вхождение: это наиболее предсказуемо для банковских описаний.
+  // Prefer keyword matches for bank statement descriptions.
   for (const [category, keywords] of Object.entries(NORMALIZED_KEYWORDS)) {
     for (const keyword of keywords) {
-      // Короткие названия вроде DM и O2 должны совпадать с целым словом.
+      // Short names like DM and O2 need to match a whole word.
       if (keyword.length <= 3 ? tokens.includes(keyword) : text.includes(keyword)) {
         return category;
       }
     }
   }
 
-  // Затем мягкий fuzzy-поиск для небольших опечаток.
+  // Allow small typos when there is no keyword match.
   let bestCategory = "Other";
   let bestScore = 0;
 
@@ -181,20 +174,24 @@ export function categorize(description) {
 }
 
 function parseDate(dateString) {
-  const date = new Date(`${dateString}T00:00:00`);
+  const date = new Date(`${dateString}T00:00:00Z`);
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
 function isoWeek(date) {
-  const target = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const target = new Date(date);
   const day = target.getUTCDay() || 7;
   target.setUTCDate(target.getUTCDate() + 4 - day);
-  const yearStart = new Date(Date.UTC(target.getUTCFullYear(), 0, 1));
-  return Math.ceil(((target - yearStart) / 86400000 + 1) / 7);
+  const year = target.getUTCFullYear();
+  const yearStart = new Date(target);
+  yearStart.setUTCMonth(0, 1);
+  const week = Math.ceil(((target - yearStart) / 86400000 + 1) / 7);
+  return { year, week };
 }
 
 export function analyzeTransactions(transactions) {
   const normalized = transactions.map((tx) => ({
+    id: tx.id,
     date: String(tx.date),
     description: String(tx.description),
     amount: Number(tx.amount),
@@ -212,17 +209,19 @@ export function analyzeTransactions(transactions) {
     .map(([category, amount]) => ({ category, amount: round2(amount) }))
     .sort((a, b) => b.amount - a.amount);
 
-  const weekTotals = {};
+  const weekTotals = new Map();
   normalized.forEach((tx) => {
     const date = parseDate(tx.date);
     if (!date) return;
-    const week = isoWeek(date);
-    weekTotals[week] = (weekTotals[week] || 0) + tx.amount;
+    const { year, week } = isoWeek(date);
+    const key = `${year}-${week}`;
+    const amount = (weekTotals.get(key)?.amount ?? 0) + tx.amount;
+    weekTotals.set(key, { year, week, amount });
   });
 
-  const by_week = Object.entries(weekTotals)
-    .map(([week, amount]) => ({ week: Number(week), amount: round2(amount) }))
-    .sort((a, b) => a.week - b.week);
+  const by_week = [...weekTotals.values()]
+    .map((item) => ({ ...item, amount: round2(item.amount) }))
+    .sort((a, b) => a.year - b.year || a.week - b.week);
 
   const top_transactions = [...normalized]
     .sort((a, b) => b.amount - a.amount)
@@ -239,6 +238,7 @@ export function analyzeTransactions(transactions) {
     by_category,
     by_week,
     top_transactions,
+    transactions: normalized,
   };
 }
 

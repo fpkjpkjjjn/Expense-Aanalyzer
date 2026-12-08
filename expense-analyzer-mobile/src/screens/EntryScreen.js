@@ -33,9 +33,7 @@ export default function EntryScreen({ navigation }) {
   const [ready, setReady] = useState(false);
   const nextIdRef = useRef(1);
 
-  // Подгружаем сохранённые траты при каждом открытии экрана — в том числе
-  // при первом запуске приложения и при возврате с экрана истории
-  // (например, после того как там нажали «Очистить»).
+  // Reload saved expenses on focus, including after clearing the history.
   useFocusEffect(
     useCallback(() => {
       let isActive = true;
@@ -56,11 +54,11 @@ export default function EntryScreen({ navigation }) {
     const parsedAmount = parseFloat(amount.replace(",", "."));
 
     if (!description.trim()) {
-      Alert.alert("Заполни описание", "Например: «Пятёрочка» или «Такси»");
+      Alert.alert("Description required", "Enter a description, such as Grocery shopping or Taxi.");
       return;
     }
     if (!amount || Number.isNaN(parsedAmount) || parsedAmount <= 0) {
-      Alert.alert("Некорректная сумма", "Введи сумму больше нуля");
+      Alert.alert("Invalid amount", "Enter an amount greater than zero.");
       return;
     }
 
@@ -72,7 +70,7 @@ export default function EntryScreen({ navigation }) {
     };
     const updated = [newEntry, ...entries];
     setEntries(updated);
-    saveEntries(updated); // сохраняем сразу, чтобы трата пережила перезапуск приложения
+    saveEntries(updated);
     setDescription("");
     setAmount("");
   };
@@ -85,7 +83,7 @@ export default function EntryScreen({ navigation }) {
 
   const handleAnalyze = async () => {
     if (entries.length === 0) {
-      Alert.alert("Нет трат", "Добавь хотя бы одну трату перед анализом");
+      Alert.alert("No expenses", "Add an expense to view the report.");
       return;
     }
 
@@ -99,7 +97,7 @@ export default function EntryScreen({ navigation }) {
       const data = analyzeTransactions(payload);
       navigation.navigate("Report", { data });
     } catch (error) {
-      Alert.alert("Ошибка", "Не удалось выполнить локальный анализ. Проверь данные трат.");
+      Alert.alert("Could not generate the report", "Check your expense details and try again.");
     } finally {
       setLoading(false);
     }
@@ -117,39 +115,42 @@ export default function EntryScreen({ navigation }) {
           style={styles.historyButton}
           onPress={() => navigation.navigate("History")}
         >
-          <Text style={styles.historyButtonText}>📜 История трат</Text>
+          <Text style={styles.historyButtonText}>Expense history</Text>
         </TouchableOpacity>
 
-        <Text style={styles.label}>Дата</Text>
+        <Text style={styles.label}>Date</Text>
         <TextInput
           style={styles.input}
           value={date}
           onChangeText={setDate}
-          placeholder="ГГГГ-ММ-ДД"
+          placeholder="YYYY-MM-DD"
+          accessibilityLabel="Date"
           placeholderTextColor={colors.textMuted}
         />
 
-        <Text style={styles.label}>Описание</Text>
+        <Text style={styles.label}>Description</Text>
         <TextInput
           style={styles.input}
           value={description}
           onChangeText={setDescription}
-          placeholder="Например: Пятёрочка"
+          placeholder="e.g. Grocery shopping"
+          accessibilityLabel="Description"
           placeholderTextColor={colors.textMuted}
         />
 
-        <Text style={styles.label}>Сумма</Text>
+        <Text style={styles.label}>Amount</Text>
         <TextInput
           style={styles.input}
           value={amount}
           onChangeText={setAmount}
           placeholder="0.00"
+          accessibilityLabel="Amount"
           placeholderTextColor={colors.textMuted}
           keyboardType="decimal-pad"
         />
 
         <TouchableOpacity style={styles.addButton} onPress={addEntry}>
-          <Text style={styles.addButtonText}>+ Добавить трату</Text>
+          <Text style={styles.addButtonText}>+ Add expense</Text>
         </TouchableOpacity>
       </View>
 
@@ -160,12 +161,12 @@ export default function EntryScreen({ navigation }) {
         ListHeaderComponent={
           entries.length > 0 ? (
             <Text style={styles.listHeader}>
-              {entries.length} {entries.length === 1 ? "трата" : "трат"} · всего{" "}
+              {entries.length} {entries.length === 1 ? "expense" : "expenses"} · Total{" "}
               {total.toFixed(2)}
             </Text>
           ) : (
             <Text style={styles.emptyState}>
-              Пока ничего не добавлено — заполни форму выше
+              No expenses yet. Add one using the form above.
             </Text>
           )
         }
@@ -176,7 +177,12 @@ export default function EntryScreen({ navigation }) {
               <Text style={styles.entryDate}>{item.date}</Text>
             </View>
             <Text style={styles.entryAmount}>{item.amount.toFixed(2)}</Text>
-            <TouchableOpacity onPress={() => removeEntry(item.id)} style={styles.removeButton}>
+            <TouchableOpacity
+              accessibilityRole="button"
+              accessibilityLabel={`Delete ${item.description}`}
+              onPress={() => removeEntry(item.id)}
+              style={styles.removeButton}
+            >
               <Text style={styles.removeButtonText}>✕</Text>
             </TouchableOpacity>
           </View>
@@ -191,7 +197,7 @@ export default function EntryScreen({ navigation }) {
         {loading ? (
           <ActivityIndicator color={colors.textPrimary} />
         ) : (
-          <Text style={styles.analyzeButtonText}>Проанализировать</Text>
+          <Text style={styles.analyzeButtonText}>View report</Text>
         )}
       </TouchableOpacity>
     </KeyboardAvoidingView>

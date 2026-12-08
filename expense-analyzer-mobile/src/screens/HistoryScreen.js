@@ -15,16 +15,14 @@ export default function HistoryScreen() {
   const [entries, setEntries] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Перечитываем историю каждый раз, когда экран получает фокус —
-  // так она всегда актуальна, даже если траты добавили только что.
+  // Reload history whenever the screen opens.
   useFocusEffect(
     useCallback(() => {
       let isActive = true;
       setLoading(true);
       loadEntries().then((stored) => {
         if (!isActive) return;
-        // Показываем сначала самые свежие траты.
-        const sorted = [...stored].sort((a, b) => (a.date < b.date ? 1 : -1));
+        const sorted = [...stored].sort((a, b) => String(b.date).localeCompare(String(a.date)));
         setEntries(sorted);
         setLoading(false);
       });
@@ -37,12 +35,12 @@ export default function HistoryScreen() {
   const handleClear = () => {
     if (entries.length === 0) return;
     Alert.alert(
-      "Очистить историю?",
-      "Все сохранённые траты будут удалены без возможности восстановления.",
+      "Clear history?",
+      "This will permanently delete all saved expenses.",
       [
-        { text: "Отмена", style: "cancel" },
+        { text: "Cancel", style: "cancel" },
         {
-          text: "Очистить",
+          text: "Delete all",
           style: "destructive",
           onPress: async () => {
             await clearEntries();
@@ -65,17 +63,17 @@ export default function HistoryScreen() {
           <View style={styles.header}>
             <Text style={styles.headerTitle}>
               {loading
-                ? "Загрузка..."
+                ? "Loading…"
                 : entries.length === 0
-                ? "История пуста"
-                : `${entries.length} ${entries.length === 1 ? "запись" : "записей"} · всего ${total.toFixed(2)}`}
+                ? "No saved expenses"
+                : `${entries.length} ${entries.length === 1 ? "expense" : "expenses"} · Total ${total.toFixed(2)}`}
             </Text>
           </View>
         }
         ListEmptyComponent={
           !loading ? (
             <Text style={styles.emptyState}>
-              Здесь появится вся история трат, которые ты когда-либо добавлял(а).
+              Expenses you add will appear here.
             </Text>
           ) : null
         }
@@ -95,7 +93,7 @@ export default function HistoryScreen() {
         onPress={handleClear}
         disabled={entries.length === 0}
       >
-        <Text style={styles.clearButtonText}>Очистить историю</Text>
+        <Text style={styles.clearButtonText}>Clear history</Text>
       </TouchableOpacity>
     </View>
   );

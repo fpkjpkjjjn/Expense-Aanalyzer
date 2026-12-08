@@ -30,17 +30,17 @@ export default function App() {
         <Stack.Screen
           name="Entry"
           component={EntryScreen}
-          options={{ title: "Мои траты" }}
+          options={{ title: "My expenses" }}
         />
         <Stack.Screen
           name="Report"
           component={ReportScreen}
-          options={{ title: "Отчёт" }}
+          options={{ title: "Spending report" }}
         />
         <Stack.Screen
           name="History"
           component={HistoryScreen}
-          options={{ title: "История трат" }}
+          options={{ title: "Expense history" }}
         />
       </Stack.Navigator>
     </NavigationContainer>

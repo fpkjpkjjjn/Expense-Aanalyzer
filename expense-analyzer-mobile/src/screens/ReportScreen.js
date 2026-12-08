@@ -10,25 +10,25 @@ export default function ReportScreen({ route, navigation }) {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Text style={styles.totalLabel}>Всего потрачено</Text>
+      <Text style={styles.totalLabel}>Total spent</Text>
       <Text style={styles.totalAmount}>{total.toFixed(2)}</Text>
 
       {by_category.length > 0 ? (
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>По категориям</Text>
+          <Text style={styles.sectionTitle}>By category</Text>
           <CategoryPieChart byCategory={by_category} />
         </View>
       ) : null}
 
       {by_week.length > 0 ? (
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>По неделям</Text>
+          <Text style={styles.sectionTitle}>By week</Text>
           <WeeklyBarChart byWeek={by_week} />
         </View>
       ) : null}
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Топ трат</Text>
+        <Text style={styles.sectionTitle}>Largest expenses</Text>
         {top_transactions.map((tx, index) => (
           <View key={index} style={styles.transactionRow}>
             <View style={{ flex: 1 }}>
@@ -46,7 +46,7 @@ export default function ReportScreen({ route, navigation }) {
         style={styles.newButton}
         onPress={() => navigation.navigate("Entry")}
       >
-        <Text style={styles.newButtonText}>Добавить ещё траты</Text>
+        <Text style={styles.newButtonText}>Add more expenses</Text>
       </TouchableOpacity>
     </ScrollView>
   );
